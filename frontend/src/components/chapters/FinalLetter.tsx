@@ -221,11 +221,12 @@ export default function FinalLetter() {
                       lineHeight: 1.9,
                     }}
                   >
-                    I wanted to make your 30th birthday a little different. Not
-                    just another birthday, another cake, or another year older.
-                    I wanted to put together a day filled with little things,
-                    new experiences, and memories that we can look back on
-                    someday.
+                    Happy 30th birthday, babe!! And just like that, you've
+                    officially entered your thirties. Hope you've enjoyed
+                    everything I've planned for you today, including this very
+                    extra website hehe. It's been a little over a year of us
+                    being together, and I'm really glad I get to celebrate your
+                    big 30 with you.
                   </Typography>
 
                   <Typography
@@ -235,10 +236,11 @@ export default function FinalLetter() {
                       lineHeight: 1.9,
                     }}
                   >
-                    I know I can be a little extra when it comes to planning
-                    things, but I guess that's just my way of showing how much I
-                    love you. And honestly, seeing you enjoy something I've put
-                    together makes all the effort worth it.
+                    Thank you for always letting me have the first bite whenever
+                    we share food, entertaining all my nonsense, and being my
+                    personal Mr Google. I really do ask you questions about
+                    anything and everything as though you know it all, but I
+                    love how you'll always try your best to answer me.
                   </Typography>
 
                   <Typography
@@ -248,12 +250,10 @@ export default function FinalLetter() {
                       lineHeight: 1.9,
                     }}
                   >
-                    One of the things I appreciate most about you is the way you
-                    treat me. The way you care for me, make me feel loved, and
-                    make even the ordinary days feel a little better. It's in
-                    the little things you do, sometimes without even realising
-                    it. I hope you know that I notice them, and I never take
-                    them for granted.
+                    Thank you also for being so patient with your hot-headed
+                    girlfriend, especially when I suddenly go mute and expect
+                    you to magically know what's going on in my head. Being Mr
+                    Google apparently comes with mind-reading duties too HAHAHA.
                   </Typography>
 
                   <Typography
@@ -263,11 +263,14 @@ export default function FinalLetter() {
                       lineHeight: 1.9,
                     }}
                   >
-                    Now that you're officially 30, I hope this next chapter
-                    brings you all the happiness, opportunities and success you
-                    deserve. I hope you get to achieve the things you've been
-                    working towards, chase the things you've always wanted, and
-                    enjoy everything life has in store for you.
+                    Now that you're officially 30,{" "}
+                    <Box component="span" sx={{ fontWeight: 600 }}>
+                      may your salary go up, your stress go down, and your
+                      tolerance for my nonsense remain the same.
+                    </Box>{" "}
+                    Most importantly, please earn big big so I can retire early.
+                    No pressure though, just a very reasonable birthday wish
+                    hehe.
                   </Typography>
 
                   <Typography
@@ -277,10 +280,10 @@ export default function FinalLetter() {
                       lineHeight: 1.9,
                     }}
                   >
-                    And, on a slightly more important note, I hope you earn BIG
-                    BIG money so I can retire early. Please consider this a
-                    long-term investment in our future. No pressure, of course.
-                    🤭
+                    Please don't grow old too quickly okay!! We still have so
+                    many places to travel to, theme parks to visit and crazy
+                    roller coasters to go on. Cannot be 30 only and tell me you
+                    don't have the heart for these rides anymore HAHAHA.
                   </Typography>
 
                   <Typography
@@ -290,10 +293,9 @@ export default function FinalLetter() {
                       lineHeight: 1.9,
                     }}
                   >
-                    Jokes aside, I'm really grateful that I get to do life with
-                    you. Here's to more adventures, more ridiculous inside
-                    jokes, more little moments, and many more birthdays
-                    together.
+                    Also, manifesting that we'll still get to choose a good unit
+                    for our future home. Can't wait to have a place of our own
+                    and annoy you even more than I already do.
                   </Typography>
 
                   <Typography
@@ -303,8 +305,19 @@ export default function FinalLetter() {
                       lineHeight: 1.9,
                     }}
                   >
-                    Happy 30th, love. I hope you had as much fun today as I had
-                    planning it for you.
+                    As much as I enjoy bullying you, I hope you know how much I
+                    love and appreciate you. You deserve to be spoiled a little
+                    extra today. See, turning 30 isn't so bad after all hehe.
+                  </Typography>
+
+                  <Typography
+                    sx={{
+                      color: "#444",
+                      fontSize: "0.95rem",
+                      lineHeight: 1.9,
+                    }}
+                  >
+                    Happy birthday again, babe. I love you so so much. ❤️
                   </Typography>
                 </Stack>
 
@@ -339,7 +352,14 @@ export default function FinalLetter() {
                     mt: 3,
                   }}
                 >
-                  <Stack direction="row" spacing={0.7} sx={{ height: 22 }}>
+                  <Stack
+                    direction="row"
+                    spacing={0.7}
+                    sx={{
+                      height: 22,
+                      alignItems: "center",
+                    }}
+                  >
                     <Typography
                       sx={{
                         fontFamily: "Cormorant Garamond, serif",
@@ -350,7 +370,6 @@ export default function FinalLetter() {
                     >
                       J
                     </Typography>
-
                     <FavoriteIcon
                       sx={{
                         fontSize: "0.7rem",
@@ -358,7 +377,6 @@ export default function FinalLetter() {
                         transform: "translateY(1px)",
                       }}
                     />
-
                     <Typography
                       sx={{
                         fontFamily: "Cormorant Garamond, serif",

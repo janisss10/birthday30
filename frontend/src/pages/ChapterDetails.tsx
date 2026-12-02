@@ -362,7 +362,7 @@ const ChapterDetails = () => {
                   }}
                 >
                   {showStartingLocation
-                    ? "Let's get you properly caffeinated first."
+                    ? "Because we're not starting this day half-asleep."
                     : chapter.nextLocationDetails}
                 </Typography>
               </Stack>
