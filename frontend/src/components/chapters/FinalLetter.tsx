@@ -213,14 +213,17 @@ export default function FinalLetter() {
                   To my favourite person,
                 </Typography>
 
-                <Stack spacing={2.5}>
-                  <Typography
-                    sx={{
+                <Stack
+                  spacing={2.5}
+                  sx={{
+                    "& > .MuiTypography-root": {
                       color: "#444",
                       fontSize: "0.95rem",
                       lineHeight: 1.9,
-                    }}
-                  >
+                    },
+                  }}
+                >
+                  <Typography>
                     Happy 30th birthday, babe!! And just like that, you've
                     officially entered your thirties. Hope you've enjoyed
                     everything I've planned for you today, including this very
@@ -229,13 +232,7 @@ export default function FinalLetter() {
                     big 30 with you.
                   </Typography>
 
-                  <Typography
-                    sx={{
-                      color: "#444",
-                      fontSize: "0.95rem",
-                      lineHeight: 1.9,
-                    }}
-                  >
+                  <Typography>
                     Thank you for always letting me have the first bite whenever
                     we share food, entertaining all my nonsense, and being my
                     personal Mr Google. I really do ask you questions about
@@ -243,26 +240,14 @@ export default function FinalLetter() {
                     love how you'll always try your best to answer me.
                   </Typography>
 
-                  <Typography
-                    sx={{
-                      color: "#444",
-                      fontSize: "0.95rem",
-                      lineHeight: 1.9,
-                    }}
-                  >
+                  <Typography>
                     Thank you also for being so patient with your hot-headed
                     girlfriend, especially when I suddenly go mute and expect
                     you to magically know what's going on in my head. Being Mr
                     Google apparently comes with mind-reading duties too HAHAHA.
                   </Typography>
 
-                  <Typography
-                    sx={{
-                      color: "#444",
-                      fontSize: "0.95rem",
-                      lineHeight: 1.9,
-                    }}
-                  >
+                  <Typography>
                     Now that you're officially 30,{" "}
                     <Box component="span" sx={{ fontWeight: 600 }}>
                       may your salary go up, your stress go down, and your
@@ -273,50 +258,26 @@ export default function FinalLetter() {
                     hehe.
                   </Typography>
 
-                  <Typography
-                    sx={{
-                      color: "#444",
-                      fontSize: "0.95rem",
-                      lineHeight: 1.9,
-                    }}
-                  >
+                  <Typography>
                     Please don't grow old too quickly okay!! We still have so
                     many places to travel to, theme parks to visit and crazy
                     roller coasters to go on. Cannot be 30 only and tell me you
                     don't have the heart for these rides anymore HAHAHA.
                   </Typography>
 
-                  <Typography
-                    sx={{
-                      color: "#444",
-                      fontSize: "0.95rem",
-                      lineHeight: 1.9,
-                    }}
-                  >
+                  <Typography>
                     Also, manifesting that we'll still get to choose a good unit
                     for our future home. Can't wait to have a place of our own
                     and annoy you even more than I already do.
                   </Typography>
 
-                  <Typography
-                    sx={{
-                      color: "#444",
-                      fontSize: "0.95rem",
-                      lineHeight: 1.9,
-                    }}
-                  >
+                  <Typography>
                     As much as I enjoy bullying you, I hope you know how much I
                     love and appreciate you. You deserve to be spoiled a little
                     extra today. See, turning 30 isn't so bad after all hehe.
                   </Typography>
 
-                  <Typography
-                    sx={{
-                      color: "#444",
-                      fontSize: "0.95rem",
-                      lineHeight: 1.9,
-                    }}
-                  >
+                  <Typography>
                     Happy birthday again, babe. I love you so so much. ❤️
                   </Typography>
                 </Stack>

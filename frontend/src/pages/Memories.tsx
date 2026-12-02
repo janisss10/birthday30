@@ -20,9 +20,14 @@ import {
 } from "../services/memories";
 import type { Memory } from "../types/birthday";
 import { motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import MemoryItem from "../components/memories/MemoryItem";
 import MemoryForm from "../components/memories/MemoryForm";
+
+type SelectedPhoto = {
+  url: string;
+  file?: File;
+};
 
 const MotionStack = motion.create(Stack);
 const MotionBox = motion.create(Box);
@@ -34,8 +39,7 @@ const Memories = () => {
   const [memoryList, setMemoryList] = useState<Memory[]>([]);
 
   // New memory form
-  const [selectedPhotos, setSelectedPhotos] = useState<string[]>([]);
-  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
+  const [selectedPhotos, setSelectedPhotos] = useState<SelectedPhoto[]>([]);
 
   const [memoryTime, setMemoryTime] = useState("");
   const [caption, setCaption] = useState("");
@@ -51,6 +55,8 @@ const Memories = () => {
       new Date(a.memoryTime).getTime() - new Date(b.memoryTime).getTime(),
   );
 
+  const previewUrls = useRef(new Set<string>());
+
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -58,57 +64,65 @@ const Memories = () => {
     });
   };
 
-  const getCurrentTime = () => {
-    const now = new Date();
-
-    return `${String(now.getHours()).padStart(2, "0")}:${String(
-      now.getMinutes(),
+  const formatTime = (date = new Date()) => {
+    return `${String(date.getHours()).padStart(2, "0")}:${String(
+      date.getMinutes(),
     ).padStart(2, "0")}`;
   };
 
   const openAddMemory = () => {
+    resetForm();
     setEditingMemoryId(null);
-    setMemoryTime(getCurrentTime());
+    setMemoryTime(formatTime());
     setShowAddMemory(true);
   };
 
   const openEditMemory = (memory: Memory) => {
+    resetForm();
     setEditingMemoryId(memory.id);
-    setSelectedPhotos(memory.photos);
-    setSelectedFiles([]);
-    setMemoryTime(
-      new Date(memory.memoryTime).toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false,
-      }),
-    );
+    setSelectedPhotos(memory.photos.map((url) => ({ url })));
+    setMemoryTime(formatTime(new Date(memory.memoryTime)));
     setCaption(memory.caption ?? "");
     setShowAddMemory(true);
   };
 
   const handlePhotoChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const files = event.target.files;
+    if (!event.target.files) return;
 
-    if (!files) return;
+    const newPhotos = Array.from(event.target.files).map((file) => {
+      const url = URL.createObjectURL(file);
 
-    const newFiles = Array.from(files);
-    const newPhotoUrls = newFiles.map((file) => URL.createObjectURL(file));
-    setSelectedFiles((currentFiles) => [...currentFiles, ...newFiles]);
-    setSelectedPhotos((currentPhotos) => [...currentPhotos, ...newPhotoUrls]);
+      previewUrls.current.add(url);
+
+      return { url, file };
+    });
+
+    setSelectedPhotos((current) => [...current, ...newPhotos]);
 
     event.target.value = "";
   };
 
   const removePhoto = (indexToRemove: number) => {
-    setSelectedPhotos((currentPhotos) =>
-      currentPhotos.filter((_, index) => index !== indexToRemove),
+    const photo = selectedPhotos[indexToRemove];
+
+    if (photo?.file) {
+      URL.revokeObjectURL(photo.url);
+      previewUrls.current.delete(photo.url);
+    }
+
+    setSelectedPhotos((current) =>
+      current.filter((_, index) => index !== indexToRemove),
     );
   };
 
   const resetForm = () => {
+    previewUrls.current.forEach((url) => {
+      URL.revokeObjectURL(url);
+    });
+
+    previewUrls.current.clear();
+
     setSelectedPhotos([]);
-    setSelectedFiles([]);
     setMemoryTime("");
     setCaption("");
   };
@@ -122,58 +136,44 @@ const Memories = () => {
   const handleSaveMemory = async () => {
     if (!memoryTime || selectedPhotos.length === 0) return;
 
-    const today = new Date();
+    const date = new Date(
+      memoryList.find((memory) => memory.id === editingMemoryId)?.memoryTime ??
+        Date.now(),
+    );
 
-    const [hours, minutes] = memoryTime.split(":");
+    const [hours, minutes] = memoryTime.split(":").map(Number);
 
-    today.setHours(Number(hours));
-    today.setMinutes(Number(minutes));
-    today.setSeconds(0);
-    today.setMilliseconds(0);
+    date.setHours(hours, minutes, 0, 0);
 
-    if (editingMemoryId) {
-      try {
-        const uploadedPhotoUrls = await Promise.all(
-          selectedFiles.map((file) => uploadImage(file)),
-        );
+    try {
+      const photos = await Promise.all(
+        selectedPhotos.map((photo) =>
+          photo.file ? uploadImage(photo.file) : photo.url,
+        ),
+      );
 
-        const existingPhotoUrls = selectedPhotos.filter(
-          (photo) => !photo.startsWith("blob:"),
-        );
+      const payload = {
+        memoryTime: date.toISOString(),
+        caption: caption.trim(),
+        photos,
+      };
 
-        const updatedMemory = await updateMemory(editingMemoryId, {
-          memoryTime: today.toISOString(),
-          caption: caption.trim(),
-          photos: [...existingPhotoUrls, ...uploadedPhotoUrls],
-        });
+      if (editingMemoryId) {
+        const updatedMemory = await updateMemory(editingMemoryId, payload);
 
-        setMemoryList((currentMemories) =>
-          currentMemories.map((memory) =>
+        setMemoryList((current) =>
+          current.map((memory) =>
             memory.id === editingMemoryId ? updatedMemory : memory,
           ),
         );
+      } else {
+        const newMemory = await createMemory({
+          ...payload,
+          createdAt: new Date().toISOString(),
+        });
 
-        closeAddMemory();
-      } catch (error) {
-        console.error("Failed to update memory:", error);
+        setMemoryList((current) => [...current, newMemory]);
       }
-
-      return;
-    }
-
-    try {
-      const uploadedPhotoUrls = await Promise.all(
-        selectedFiles.map((file) => uploadImage(file)),
-      );
-
-      const newMemory = await createMemory({
-        memoryTime: today.toISOString(),
-        createdAt: new Date().toISOString(),
-        caption: caption.trim(),
-        photos: uploadedPhotoUrls,
-      });
-
-      setMemoryList((currentMemories) => [...currentMemories, newMemory]);
 
       closeAddMemory();
     } catch (error) {
@@ -217,6 +217,15 @@ const Memories = () => {
     };
 
     loadMemories();
+  }, []);
+
+  useEffect(() => {
+    const urls = previewUrls.current;
+
+    return () => {
+      urls.forEach((url) => URL.revokeObjectURL(url));
+      urls.clear();
+    };
   }, []);
 
   return (
@@ -511,7 +520,7 @@ const Memories = () => {
       <MemoryForm
         open={showAddMemory}
         editingMemoryId={editingMemoryId}
-        selectedPhotos={selectedPhotos}
+        selectedPhotos={selectedPhotos.map((photo) => photo.url)}
         memoryTime={memoryTime}
         caption={caption}
         onClose={closeAddMemory}

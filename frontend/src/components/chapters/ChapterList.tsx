@@ -17,9 +17,9 @@ const ChapterList = ({
   error,
   onChapterClick,
 }: ChapterListProps) => {
-  const finalChapterCompleted = chapters.some(
-    (chapter) => chapter.id === "chapter-05" && chapter.status === "completed",
-  );
+  const allChaptersCompleted =
+    chapters.length > 0 &&
+    chapters.every((chapter) => chapter.status === "completed");
 
   return (
     <motion.div
@@ -97,7 +97,7 @@ const ChapterList = ({
             />
           ))}
 
-        {!loading && !error && finalChapterCompleted && <FinalLetter />}
+        {!loading && !error && allChaptersCompleted && <FinalLetter />}
       </Stack>
     </motion.div>
   );

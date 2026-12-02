@@ -12,6 +12,7 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
 import { apiFetch } from "../utils/api";
+import { setToken } from "../utils/auth";
 
 const MotionStack = motion.create(Stack);
 const MotionBox = motion.create(Box);
@@ -40,7 +41,7 @@ const Login = () => {
         return;
       }
 
-      localStorage.setItem("birthday30_token", data.token);
+      setToken(data.token);
 
       navigate("/");
     } catch {

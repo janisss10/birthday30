@@ -62,22 +62,19 @@ const ChapterDetails = () => {
     try {
       await unlockChapter(chapterId, code.trim());
 
+      setChapter((current) =>
+        current ? { ...current, status: "completed" } : current,
+      );
+
       setCode("");
       setShowCodeInput(false);
 
-      const chapters = await getChapters();
-      const updatedChapter = chapters.find((item) => item.id === chapterId);
-
-      if (updatedChapter) {
-        setChapter(updatedChapter);
-
-        requestAnimationFrame(() => {
-          window.scrollTo({
-            top: 0,
-            behavior: "instant",
-          });
+      requestAnimationFrame(() => {
+        window.scrollTo({
+          top: 0,
+          behavior: "instant",
         });
-      }
+      });
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Unable to complete chapter.",

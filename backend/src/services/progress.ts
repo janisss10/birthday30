@@ -4,10 +4,6 @@ export type ProgressData = {
   completedChapters: string[];
 };
 
-const defaultProgress: ProgressData = {
-  completedChapters: [],
-};
-
 export const getProgress = async (): Promise<ProgressData> => {
   const { data, error } = await supabase
     .from("chapter_progress")
