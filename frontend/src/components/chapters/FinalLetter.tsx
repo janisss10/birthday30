@@ -10,6 +10,7 @@ export default function FinalLetter() {
     <Box
       sx={{
         width: "100%",
+        boxSizing: "border-box",
         mt: 8,
         mb: 5,
         px: 2,
@@ -26,7 +27,7 @@ export default function FinalLetter() {
         }}
       >
         {/* Introduction */}
-        <Stack spacing={1}>
+        <Stack spacing={1} sx={{ textAlign: "center" }}>
           <Typography
             sx={{
               fontFamily: "Cormorant Garamond, serif",
@@ -35,7 +36,7 @@ export default function FinalLetter() {
               color: "#171717",
             }}
           >
-            Look at us.
+            Yayyz
           </Typography>
 
           <Typography sx={{ color: "#666", fontSize: "0.9rem" }}>
@@ -226,10 +227,16 @@ export default function FinalLetter() {
                   <Typography>
                     Happy 30th birthday, babe!! And just like that, you've
                     officially entered your thirties. Hope you've enjoyed
-                    everything I've planned for you today, including this very
-                    extra website hehe. It's been a little over a year of us
-                    being together, and I'm really glad I get to celebrate your
-                    big 30 with you.
+                    everything I've planned for you today hehe. We've been
+                    together for a year plus now, and I'm really glad I get to
+                    celebrate your big 30 with you.
+                  </Typography>
+
+                  <Typography>
+                    Since you're always the one spoiling me, I thought it's only
+                    fair that I spoil you a little extra today. I think I've
+                    outdone myself by coding an entire website for your
+                    birthday. Weee!
                   </Typography>
 
                   <Typography>
@@ -237,7 +244,8 @@ export default function FinalLetter() {
                     we share food, entertaining all my nonsense, and being my
                     personal Mr Google. I really do ask you questions about
                     anything and everything as though you know it all, but I
-                    love how you'll always try your best to answer me.
+                    love how you'll always try your best to answer me, no matter
+                    how random my questions are.
                   </Typography>
 
                   <Typography>
@@ -245,6 +253,7 @@ export default function FinalLetter() {
                     girlfriend, especially when I suddenly go mute and expect
                     you to magically know what's going on in my head. Being Mr
                     Google apparently comes with mind-reading duties too HAHAHA.
+                    I'll try to work on that, but no promises.
                   </Typography>
 
                   <Typography>
@@ -267,14 +276,28 @@ export default function FinalLetter() {
 
                   <Typography>
                     Also, manifesting that we'll still get to choose a good unit
-                    for our future home. Can't wait to have a place of our own
-                    and annoy you even more than I already do.
+                    for our future home. Can't wait to have a place of our own,
+                    do all the little everyday things together and annoy you
+                    even more than I already do. Imagine having to deal with me
+                    every single day hehe.
                   </Typography>
 
                   <Typography>
                     As much as I enjoy bullying you, I hope you know how much I
                     love and appreciate you. You deserve to be spoiled a little
-                    extra today. See, turning 30 isn't so bad after all hehe.
+                    extra today, and I hope I've managed to make you feel as
+                    loved as you always make me feel.
+                  </Typography>
+
+                  <Typography>
+                    I'm really happy that I get to be part of this next chapter
+                    of your life, and I'm looking forward to celebrating many
+                    more birthdays with you and watching you slowly become an
+                    old man. Oh wait, you already are!! hehe
+                  </Typography>
+
+                  <Typography>
+                    See, turning 30 isn't so bad after all.
                   </Typography>
 
                   <Typography>
@@ -303,6 +326,19 @@ export default function FinalLetter() {
                     }}
                   >
                     Janis
+                  </Typography>
+
+                  <Typography
+                    sx={{
+                      mt: 2.5,
+                      fontFamily: "Cormorant Garamond, serif",
+                      fontSize: "1rem",
+                      fontStyle: "italic",
+                      color: "#777",
+                      lineHeight: 1.6,
+                    }}
+                  >
+                    P.S. The early retirement plan is not a joke.
                   </Typography>
                 </Box>
 
