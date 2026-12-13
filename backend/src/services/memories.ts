@@ -37,6 +37,22 @@ export const getMemories = async (): Promise<Memory[]> => {
   return (data as MemoryRow[]).map(toMemory);
 };
 
+export const getMemoryById = async (
+  memoryId: string,
+): Promise<Memory | null> => {
+  const { data, error } = await supabase
+    .from("memories")
+    .select("id, memory_time, created_at, caption, photos")
+    .eq("id", memoryId)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(`Failed to fetch memory: ${error.message}`);
+  }
+
+  return data ? toMemory(data as MemoryRow) : null;
+};
+
 export const createMemory = async (memory: Memory): Promise<Memory> => {
   const { data, error } = await supabase
     .from("memories")

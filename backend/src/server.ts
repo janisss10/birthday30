@@ -7,6 +7,7 @@ import { chapters } from "./data/chapters";
 import { getProgress, saveProgress } from "./services/progress";
 import {
   getMemories,
+  getMemoryById,
   createMemory,
   updateMemory,
   deleteMemoryRecord,
@@ -114,15 +115,15 @@ app.post(
       const chapterId = req.params.chapterId as string;
       const { code } = req.body;
 
-      const chapter = chapters.find((item) => item.id === chapterId);
+      const chapterIndex = chapters.findIndex((item) => item.id === chapterId);
 
-      if (!chapter) {
+      if (chapterIndex === -1) {
         return res.status(404).json({
           message: "chapter not found",
         });
       }
 
-      const chapterIndex = chapters.findIndex((item) => item.id === chapterId);
+      const chapter = chapters[chapterIndex];
 
       const progress = await getProgress();
 
@@ -254,8 +255,7 @@ app.delete("/api/memories/:memoryId", authenticateToken, async (req, res) => {
 
   try {
     // Find the memory first
-    const memories = await getMemories();
-    const memory = memories.find((item) => item.id === memoryId);
+    const memory = await getMemoryById(memoryId);
 
     if (!memory) {
       return res.status(404).json({

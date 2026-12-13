@@ -24,6 +24,8 @@ type MemoryFormProps = {
   onMemoryTimeChange: (value: string) => void;
   onCaptionChange: (value: string) => void;
   onSave: () => void;
+  isSaving: boolean;
+  saveError: string;
 };
 
 const MemoryForm = ({
@@ -32,6 +34,8 @@ const MemoryForm = ({
   selectedPhotos,
   memoryTime,
   caption,
+  isSaving,
+  saveError,
   onClose,
   onPhotoChange,
   onRemovePhoto,
@@ -56,7 +60,7 @@ const MemoryForm = ({
         pb: "56px",
         boxSizing: "border-box",
       }}
-      onClick={onClose}
+      onClick={isSaving ? undefined : onClose}
     >
       <MotionBox
         initial={{ y: "100%" }}
@@ -109,6 +113,7 @@ const MemoryForm = ({
         >
           <IconButton
             onClick={onClose}
+            disabled={isSaving}
             sx={{
               color: "#171717",
             }}
@@ -173,6 +178,7 @@ const MemoryForm = ({
                 <Button
                   component="label"
                   variant="outlined"
+                  disabled={isSaving}
                   startIcon={<AddPhotoAlternateOutlinedIcon />}
                   sx={{
                     minHeight: selectedPhotos.length > 0 ? 40 : 200,
@@ -195,6 +201,7 @@ const MemoryForm = ({
                     hidden
                     accept="image/*"
                     multiple
+                    disabled={isSaving}
                     onChange={onPhotoChange}
                   />
                 </Button>
@@ -246,6 +253,7 @@ const MemoryForm = ({
 
                           <IconButton
                             onClick={() => onRemovePhoto(index)}
+                            disabled={isSaving}
                             size="small"
                             sx={{
                               position: "absolute",
@@ -279,6 +287,7 @@ const MemoryForm = ({
               <TextField
                 label="Time"
                 type="time"
+                disabled={isSaving}
                 fullWidth
                 value={memoryTime}
                 onChange={(event) => onMemoryTimeChange(event.target.value)}
@@ -297,6 +306,7 @@ const MemoryForm = ({
 
               <TextField
                 label="Caption (optional)"
+                disabled={isSaving}
                 placeholder="What happened? What were we doing?"
                 multiline
                 minRows={2}
@@ -324,10 +334,23 @@ const MemoryForm = ({
             backgroundColor: "#F5F3EE",
           }}
         >
+          {saveError && (
+            <Typography
+              sx={{
+                fontSize: "0.8rem",
+                color: "#A33",
+                textAlign: "center",
+                mb: 1,
+              }}
+            >
+              {saveError}
+            </Typography>
+          )}
+
           <Button
             fullWidth
             variant="contained"
-            disabled={!memoryTime || selectedPhotos.length === 0}
+            disabled={isSaving || !memoryTime || selectedPhotos.length === 0}
             onClick={onSave}
             sx={{
               minHeight: 48,
@@ -346,7 +369,11 @@ const MemoryForm = ({
               },
             }}
           >
-            {editingMemoryId ? "Save changes" : "Save memory"}
+            {isSaving
+              ? "Saving..."
+              : editingMemoryId
+                ? "Save changes"
+                : "Save memory"}
           </Button>
         </Box>
       </MotionBox>

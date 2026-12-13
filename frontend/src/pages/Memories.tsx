@@ -44,6 +44,9 @@ const Memories = () => {
   const [memoryTime, setMemoryTime] = useState("");
   const [caption, setCaption] = useState("");
 
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
+
   // Editing memory
   const [editingMemoryId, setEditingMemoryId] = useState<string | null>(null);
 
@@ -125,6 +128,7 @@ const Memories = () => {
     setSelectedPhotos([]);
     setMemoryTime("");
     setCaption("");
+    setSaveError("");
   };
 
   const closeAddMemory = () => {
@@ -134,18 +138,21 @@ const Memories = () => {
   };
 
   const handleSaveMemory = async () => {
-    if (!memoryTime || selectedPhotos.length === 0) return;
+    if (!memoryTime || selectedPhotos.length === 0 || isSaving) return;
 
-    const date = new Date(
-      memoryList.find((memory) => memory.id === editingMemoryId)?.memoryTime ??
-        Date.now(),
-    );
-
-    const [hours, minutes] = memoryTime.split(":").map(Number);
-
-    date.setHours(hours, minutes, 0, 0);
+    setIsSaving(true);
+    setSaveError("");
 
     try {
+      const date = new Date(
+        memoryList.find((memory) => memory.id === editingMemoryId)
+          ?.memoryTime ?? Date.now(),
+      );
+
+      const [hours, minutes] = memoryTime.split(":").map(Number);
+
+      date.setHours(hours, minutes, 0, 0);
+
       const photos = await Promise.all(
         selectedPhotos.map((photo) =>
           photo.file ? uploadImage(photo.file) : photo.url,
@@ -178,6 +185,9 @@ const Memories = () => {
       closeAddMemory();
     } catch (error) {
       console.error("Failed to save memory:", error);
+      setSaveError("Couldn't save this memory. Please try again.");
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -523,6 +533,8 @@ const Memories = () => {
         selectedPhotos={selectedPhotos.map((photo) => photo.url)}
         memoryTime={memoryTime}
         caption={caption}
+        isSaving={isSaving}
+        saveError={saveError}
         onClose={closeAddMemory}
         onPhotoChange={handlePhotoChange}
         onRemovePhoto={removePhoto}
