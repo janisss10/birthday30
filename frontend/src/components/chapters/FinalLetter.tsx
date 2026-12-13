@@ -242,10 +242,10 @@ export default function FinalLetter() {
                   <Typography>
                     Thank you for always letting me have the first bite whenever
                     we share food, entertaining all my nonsense, and being my
-                    personal Mr Google. I really do ask you questions about
-                    anything and everything as though you know it all, but I
-                    love how you'll always try your best to answer me, no matter
-                    how random my questions are.
+                    personal Mr Google. I really do ask you about anything and
+                    everything as though you know it all, but I love how you'll
+                    always try your best to answer me, no matter how random my
+                    questions are.
                   </Typography>
 
                   <Typography>
@@ -270,34 +270,36 @@ export default function FinalLetter() {
                   <Typography>
                     Please don't grow old too quickly okay!! We still have so
                     many places to travel to, theme parks to visit and crazy
-                    roller coasters to go on. Cannot be 30 only and tell me you
-                    don't have the heart for these rides anymore HAHAHA.
+                    roller coasters to go on. Cannot be only 30 and start
+                    telling me your heart cannot take these rides anymore
+                    HAHAHA.
                   </Typography>
 
                   <Typography>
                     Also, manifesting that we'll still get to choose a good unit
-                    for our future home. Can't wait to have a place of our own,
-                    do all the little everyday things together and annoy you
-                    even more than I already do. Imagine having to deal with me
-                    every single day hehe.
+                    for our future home. Can't wait to have a place of our own
+                    and do all the little everyday things together. Just imagine
+                    how much more I can annoy you when we live together hehe.
                   </Typography>
 
                   <Typography>
-                    As much as I enjoy bullying you, I hope you know how much I
-                    love and appreciate you. You deserve to be spoiled a little
-                    extra today, and I hope I've managed to make you feel as
-                    loved as you always make me feel.
+                    As much as I enjoy bullying you, I really do feel very lucky
+                    to have you as my boyfriend. I may not always say it, but I
+                    hope you know how much I love and appreciate you. I hope
+                    I've made you feel as loved today as you always make me
+                    feel.
                   </Typography>
 
                   <Typography>
                     I'm really happy that I get to be part of this next chapter
-                    of your life, and I'm looking forward to celebrating many
-                    more birthdays with you and watching you slowly become an
-                    old man. Oh wait, you already are!! hehe
+                    of your life. Can't wait to celebrate many more birthdays
+                    with you, make more memories together and grow old with you.
+                    Although you've already got a head start on that hehe.
                   </Typography>
 
                   <Typography>
-                    See, turning 30 isn't so bad after all.
+                    Hopefully, I've made turning 30 a little less painful for
+                    you.
                   </Typography>
 
                   <Typography>
